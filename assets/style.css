@@ -1,0 +1,170 @@
+/* ===== Couleurs et rayons (mêmes que les TP précédents) ===== */
+:root {
+    --fond: #f6f7fb;
+    --carte: #ffffff;
+    --texte: #1f2937;
+    --discret: #6b7280;
+    --bordure: #e4e7ec;
+    --primaire: #2563eb;
+    --primaire-fonce: #1d4ed8;
+    --danger: #dc2626;
+    --succes-fond: #ecfdf3;
+    --succes-texte: #166534;
+    --erreur-fond: #fef2f2;
+    --erreur-texte: #b91c1c;
+    --rayon: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+/* ===== Barre du haut ===== */
+.barre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background: var(--carte);
+    border-bottom: 1px solid var(--bordure);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--texte);
+    text-decoration: none;
+}
+.logo::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--primaire);
+}
+.etiquette { font-size: .8rem; color: var(--discret); }
+
+.page { max-width: 1040px; margin: 40px auto; padding: 0 24px; }
+
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 0; }
+.sous-titre { margin: 0 0 20px; color: var(--discret); }
+.discret { color: var(--discret); font-weight: 400; }
+code { padding: 1px 5px; border-radius: 4px; background: rgba(0, 0, 0, .06); font-size: .85em; }
+
+/* ===== Boutons ===== */
+.btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--carte);
+    color: var(--texte);
+    font: inherit;
+    font-size: .9rem;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.btn:hover { background: #f1f3f7; }
+.btn-primaire { background: var(--primaire); border-color: var(--primaire); color: #fff; }
+.btn-primaire:hover { background: var(--primaire-fonce); }
+.btn-danger { color: var(--danger); border-color: #f5c2c2; }
+.btn-danger:hover { background: var(--erreur-fond); }
+.btn-petit { padding: 5px 11px; font-size: .82rem; }
+
+/* ===== Formulaire d'envoi ===== */
+.carte {
+    padding: 24px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+}
+.envoi { display: flex; align-items: center; gap: 16px; }
+.zone-depot {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 116px;
+    padding: 20px;
+    border: 2px dashed #c7cfe0;
+    border-radius: var(--rayon);
+    background: #fafbff;
+    text-align: center;
+    cursor: pointer;
+}
+.zone-depot:hover, .zone-depot:focus-within { border-color: var(--primaire); background: #f3f6ff; }
+/* Le vrai champ fichier, invisible, couvre toute la zone : on peut cliquer ou y déposer un fichier */
+.zone-depot input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.zone-titre strong { color: var(--primaire); }
+.zone-detail { font-size: .82rem; color: var(--discret); }
+.zone-detail.trop-lourd { color: var(--erreur-texte); font-weight: 600; }
+
+/* ===== Galerie ===== */
+.entete-galerie { display: flex; justify-content: space-between; align-items: baseline; margin: 36px 0 14px; }
+.vide { color: var(--discret); text-align: center; }
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.fichier {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+}
+.apercu { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #eef1f6; overflow: hidden; text-decoration: none; }
+.apercu img { width: 100%; height: 100%; object-fit: cover; }
+.icone {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 80px;
+    border-radius: 8px;
+    background: var(--discret);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, .15);
+}
+.icone-pdf  { background: #dc2626; }
+.icone-docx { background: #2563eb; }
+.icone-txt  { background: #475569; }
+
+.details { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 12px 14px 4px; }
+.details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .92rem; }
+.details span { font-size: .78rem; }
+.details code { margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .7rem; color: var(--discret); }
+.actions { display: flex; gap: 8px; margin-top: auto; padding: 10px 14px 14px; }
+.actions form { margin: 0; }
+
+/* ===== Messages ===== */
+.alerte { padding: 12px 16px; border-radius: 8px; margin-bottom: 24px; overflow-wrap: anywhere; }
+.alerte-succes { background: var(--succes-fond); color: var(--succes-texte); border: 1px solid #bbf7d0; }
+.alerte-erreur { background: var(--erreur-fond); color: var(--erreur-texte); border: 1px solid #fecaca; }
+
+/* ===== Petits écrans ===== */
+@media (max-width: 640px) {
+    .barre { padding: 14px 16px; }
+    .etiquette { display: none; }
+    .envoi { flex-direction: column; align-items: stretch; }
+}

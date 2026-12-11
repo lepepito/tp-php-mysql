@@ -1,0 +1,8 @@
+# Sécurité du dossier des fichiers envoyés :
+# - pas de liste du contenu du dossier dans le navigateur ;
+# - aucun script ne peut s'exécuter ici, même si un fichier de ce type arrivait à y être déposé.
+Options -Indexes
+
+<FilesMatch "\.(php[0-9]?|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>

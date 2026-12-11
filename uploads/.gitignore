@@ -1,0 +1,4 @@
+# Les fichiers envoyés pendant les essais ne sont pas versionnés
+*
+!.gitignore
+!.htaccess
