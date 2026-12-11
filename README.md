@@ -9,12 +9,12 @@ Chaque TP est dans sa propre branche :
 |----|-------|---------|
 | 01 | **CRUD** : gestion d'enregistrements MySQL (ajout, liste, modification, suppression) | [`tp1-crud`](../../tree/tp1-crud) |
 | 02 | **CAPTCHA** : vérification anti-robot d'un formulaire | [`tp2-captcha`](../../tree/tp2-captcha) |
-| 03 | **Chat** : mini-messagerie instantanée | `tp3-chat` *(à venir)* |
+| 03 | **Chat** : mini-messagerie instantanée | [`tp3-chat`](../../tree/tp3-chat) |
 
 Récupérer un TP en local :
 
 ```bash
-git clone <url-du-dépôt>
+git clone https://github.com/lepepito/tp-php-mysql.git
 cd tp-php-mysql
 git checkout tp1-crud
 ```
