@@ -1,0 +1,20 @@
+# TP PHP / MySQL
+
+Ateliers du module **Développement Web Dynamique** (M. Oujaoura) — ENSA Safi, Génie Informatique.
+Réalisés par **Ahmed HALOUBI**.
+
+Chaque TP est dans sa propre branche :
+
+| TP | Sujet | Branche |
+|----|-------|---------|
+| 01 | **CRUD** : gestion d'enregistrements MySQL (ajout, liste, modification, suppression) | [`tp1-crud`](../../tree/tp1-crud) |
+| 02 | **CAPTCHA** : vérification anti-robot d'un formulaire | `tp2-captcha` *(à venir)* |
+| 03 | **Chat** : mini-messagerie instantanée | `tp3-chat` *(à venir)* |
+
+Récupérer un TP en local :
+
+```bash
+git clone <url-du-dépôt>
+cd tp-php-mysql
+git checkout tp1-crud
+```
