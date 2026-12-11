@@ -1,0 +1,147 @@
+/* ===== Couleurs et rayons (mêmes que les TP précédents) ===== */
+:root {
+    --fond: #f6f7fb;
+    --carte: #ffffff;
+    --texte: #1f2937;
+    --discret: #6b7280;
+    --bordure: #e4e7ec;
+    --primaire: #2563eb;
+    --primaire-fonce: #1d4ed8;
+    --succes-fond: #ecfdf3;
+    --succes-texte: #166534;
+    --erreur-fond: #fef2f2;
+    --erreur-texte: #b91c1c;
+    --rayon: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+/* ===== Barre du haut ===== */
+.barre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background: var(--carte);
+    border-bottom: 1px solid var(--bordure);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--texte);
+    text-decoration: none;
+}
+.logo::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--primaire);
+}
+.etiquette { font-size: .8rem; color: var(--discret); }
+
+.page { max-width: 780px; margin: 40px auto; padding: 0 24px; }
+
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sous-titre { margin: 0 0 24px; color: var(--discret); font-size: .9rem; }
+.discret { color: var(--discret); font-weight: 400; }
+.requis { color: var(--erreur-texte); }
+code { padding: 2px 6px; border-radius: 4px; background: rgba(0, 0, 0, .06); font-size: .85em; }
+
+/* ===== Boutons ===== */
+.btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--carte);
+    color: var(--texte);
+    font: inherit;
+    font-size: .9rem;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.btn-primaire { background: var(--primaire); border-color: var(--primaire); color: #fff; }
+.btn-primaire:hover { background: var(--primaire-fonce); }
+
+/* ===== Champs ===== */
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    color: inherit;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primaire);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--primaire); }
+
+/* ===== Formulaire ===== */
+.carte {
+    padding: 32px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+}
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.grille .large { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: .88rem; font-weight: 600; }
+.case > span { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+
+/* Erreur : message rouge sous le champ + bordure rouge */
+.erreur { color: var(--erreur-texte); font-weight: 400; }
+label:has(.erreur) input:not([type="checkbox"]),
+label:has(.erreur) select { border-color: var(--erreur-texte); }
+
+/* Critères du mot de passe */
+.criteres {
+    display: grid;
+    gap: 1px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .8rem;
+    color: var(--discret);
+}
+.criteres li::before { content: "○"; display: inline-block; width: 1.3em; }
+.criteres li.ok { color: var(--succes-texte); }
+.criteres li.ok::before { content: "✓"; }
+
+.actions-form { display: flex; justify-content: flex-end; gap: 10px; margin-top: 28px; }
+
+/* ===== Messages ===== */
+.alerte { padding: 12px 16px; border-radius: 8px; margin-bottom: 24px; }
+.alerte-succes { background: var(--succes-fond); color: var(--succes-texte); border: 1px solid #bbf7d0; }
+.alerte-erreur { background: var(--erreur-fond); color: var(--erreur-texte); border: 1px solid #fecaca; }
+
+/* ===== Récapitulatif ===== */
+.recap { display: grid; grid-template-columns: 150px 1fr; gap: 12px 16px; margin: 20px 0 0; }
+.recap dt { color: var(--discret); }
+.recap dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ===== Petits écrans ===== */
+@media (max-width: 640px) {
+    .barre { padding: 14px 16px; }
+    .etiquette { display: none; }
+    .carte { padding: 22px; }
+    .grille { grid-template-columns: 1fr; }
+    .recap { grid-template-columns: 1fr; gap: 2px; }
+    .recap dd { margin-bottom: 10px; }
+}
