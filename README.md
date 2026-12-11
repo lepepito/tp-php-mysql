@@ -13,11 +13,3 @@ Chaque TP est dans sa propre branche :
 | 04 | **Formulaire** : inscription avec contrôle et assainissement côté serveur | [`tp4-formulaire`](../../tree/tp4-formulaire) |
 | 05 | **Session** : connexion, espace membre privé et déconnexion | [`tp5-session`](../../tree/tp5-session) |
 | 06 | **Upload** : envoi, contrôle et gestion de fichiers sur le serveur | [`tp6-upload`](../../tree/tp6-upload) |
-
-Récupérer un TP en local :
-
-```bash
-git clone https://github.com/lepepito/tp-php-mysql.git
-cd tp-php-mysql
-git checkout tp1-crud
-```
